@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personajes Ficticios</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #3498db;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .personajes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .personaje-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .personaje-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .personaje-header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .personaje-nombre {
+            font-size: 1.5rem;
+            text-transform: capitalize;
+        }
+        
+        .personaje-id {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+        
+        .personaje-descripcion {
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+        }
+        
+        @media (max-width: 768px) {
+            .personajes-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="container">
+        <header>
+            <h1>Personajes Ficticios</h1>
+            <p class="subtitle">Explora nuestra colección de personajes increíbles</p>
+        </header>
+        
+        <div class="personajes-container">
+            <!-- Directiva v-for para recorrer el arreglo de personajes -->
+            <div v-for="personaje in personajes" :key="personaje.id" class="personaje-card">
+                <div class="personaje-header">
+                    <h2 class="personaje-nombre">{{ personaje.nombre }}</h2>
+                    <div class="personaje-id">ID: {{ personaje.id }}</div>
+                </div>
+                <div class="personaje-descripcion">
+                    {{ personaje.descripcion }}
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Aplicación creada con Vue.js - Directivas v-for y binding de datos</p>
+        </footer>
+    </div>
+
+    <script>
+        new Vue({
+            el: '#app',
+            data: {
+                // Objeto con datos definidos
+                datos: {
+                    personajes: [
+                        {
+                            "id": "1",
+                            "nombre": "pikachu",
+                            "descripcion": "Pikachu es un Pokémon de tipo eléctrico. Es la mascota de la franquicia Pokémon y el compañero más famoso de Ash Ketchum."
+                        },
+                        {
+                            "id": "2",
+                            "nombre": "kakuna",
+                            "descripcion": "Kakuna es un Pokémon de tipo bicho/veneno. Permanece inmóvil mientras se prepara para evolucionar, aunque puede endurecer su caparazón para protegerse."
+                        },
+                        {
+                            "id": "3",
+                            "nombre": "beedrill",
+                            "descripcion": "Beedrill es un Pokémon de tipo bicho/veneno. Es extremadamente territorial y atacará en enjambre a cualquier intruso que se acerque a su nido."
+                        },
+                        {
+                            "id": "4",
+                            "nombre": "metapod",
+                            "descripcion": "Metapod es un Pokémon de tipo bicho. Su caparazón es tan duro como el hierro, pero por dentro es suave y vulnerable mientras se prepara para evolucionar."
+                        },
+                        {
+                            "id": "5",
+                            "nombre": "rattata",
+                            "descripcion": "Rattata es un Pokémon de tipo normal. Es cauteloso pero prolífico, pudiéndose encontrar en casi cualquier ambiente debido a su rápida reproducción."
+                        }
+                    ]
+                }
+            },
+            computed: {
+                // Propiedad computada para acceder directamente al arreglo de personajes
+                personajes() {
+                    return this.datos.personajes;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
